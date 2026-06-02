@@ -131,16 +131,22 @@
     <h2 class="section-title reveal">Portfólio</h2>
     <div class="section-line reveal"></div>
 
-    <!-- Barra de Filtros simplificada, exibindo apenas as abas com fotos reais -->
+    <!-- Barra de Filtros (Gerada dinamicamente via JS) -->
     <div class="portfolio-filter reveal" id="filter-bar">
-      <button class="filter-btn active" data-filter="all">Todos</button>
-      <button class="filter-btn" data-filter="princesa">Princesa</button>
-      <button class="filter-btn" data-filter="brasileiro">Brasileiro</button>
-      <button class="filter-btn" data-filter="egipcio">Egípcio</button>
+      <!-- As abas serão injetadas aqui -->
     </div>
 
-    <!-- Grid do Portfólio (Construído dinamicamente via JS com apenas fotos reais) -->
-    <div class="portfolio-grid" id="portfolio-grid"></div>
+    <!-- Grid do Portfólio -->
+    <div id="portfolio-container">
+      <div id="portfolio-loading" style="text-align: center; padding: 4rem 0; font-family: 'Josefin Sans', sans-serif; color: var(--gold-primary);">
+        <style>
+          @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        </style>
+        <div style="width: 40px; height: 40px; border: 3px solid rgba(212,175,55,0.3); border-top-color: var(--gold-primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+        Carregando galeria...
+      </div>
+      <div class="portfolio-grid" id="portfolio-grid" style="display: none;"></div>
+    </div>
   </section>
 
   <!-- MODAL DE DETALHES DO PORTFÓLIO -->

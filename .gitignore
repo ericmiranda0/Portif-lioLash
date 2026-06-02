@@ -1,0 +1,9 @@
+# Pasta do Sanity Studio — hospedada separadamente via "npx sanity deploy"
+cms-lash/
+
+# Dependências Node
+node_modules/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
