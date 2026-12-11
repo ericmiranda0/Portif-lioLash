@@ -14,33 +14,19 @@ export function createPortfolioGrid({ onSelectItem }) {
     filterBar.setAttribute('role', 'group');
     filterBar.setAttribute('aria-label', 'Escolha uma técnica de cílios para explorar');
 
-    const allBtn = document.createElement('button');
-    allBtn.className = 'filter-btn active';
-    allBtn.dataset.filter = 'all';
-    allBtn.setAttribute('aria-pressed', 'true');
-    allBtn.innerHTML = `<span class="filter-topline"><span class="filter-name">Todos os estilos</span><span class="filter-count">${portfolioItems.length} fotos</span></span><span class="filter-description">Explore a galeria completa</span>`;
-    filterBar.appendChild(allBtn);
-
-    categories.forEach(category => {
+    categories.forEach((category, index) => {
       const btn = document.createElement('button');
-      btn.className = 'filter-btn';
+      btn.className = `filter-btn${index === 0 ? ' active' : ''}`;
       btn.dataset.filter = category.slug;
-      btn.setAttribute('aria-pressed', 'false');
-      const count = portfolioItems.filter(item => item.filter === category.slug).length;
+      btn.setAttribute('aria-pressed', String(index === 0));
       btn.innerHTML = '';
       const topline = document.createElement('span');
       topline.className = 'filter-topline';
       const name = document.createElement('span');
       name.className = 'filter-name';
-      name.textContent = category.title;
-      const total = document.createElement('span');
-      total.className = 'filter-count';
-      total.textContent = `${count} ${count === 1 ? 'foto' : 'fotos'}`;
-      const description = document.createElement('span');
-      description.className = 'filter-description';
-      description.textContent = category.description;
-      topline.append(name, total);
-      btn.append(topline, description);
+      name.textContent = category.title.replace(/^Cílios\s+/i, '').replace(/\s+-\s+/g, ' ');
+      topline.append(name);
+      btn.append(topline);
       filterBar.appendChild(btn);
     });
   }
@@ -132,7 +118,7 @@ export function createPortfolioGrid({ onSelectItem }) {
   function setData({ categories, items }) {
     portfolioItems = items;
     renderCategoryTabs(categories);
-    renderGrid('all');
+    renderGrid(categories[0]?.slug || 'all');
 
     if (loading) loading.style.display = 'none';
     if (grid) grid.style.display = 'grid';
