@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <meta name="description" content="Lash Designer Premium — Extensão de cílios com técnica exclusiva e atendimento personalizado">
+  <meta name="description" content="Kaylana Martins Beauty: extensão de cílios com técnicas exclusivas, atendimento personalizado em Ipu — CE.">
   <title>KAYLANA MARTINS BEAUTY — Studio Premium de Cílios</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@200;300;400&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
-  <!-- Link para os estilos externos organizados -->
-  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Link para os estilos externos modulares -->
+  <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body>
 
@@ -24,29 +24,29 @@
     <div class="nav-logo">
       <img src="assets/img/logo.png" alt="Kaylana Martins Beauty Logo" class="logo-img">
     </div>
-    <button class="nav-menu-btn" onclick="toggleDrawer()" aria-label="Menu">
+    <button class="nav-menu-btn" id="nav-menu-btn" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
   <!-- DRAWER (MENU RESPONSIVO) -->
   <div class="drawer" id="drawer">
-    <button class="drawer-close" onclick="toggleDrawer()">✕</button>
-    <a href="#about" onclick="toggleDrawer()">Sobre</a>
+    <button class="drawer-close" id="drawer-close">✕</button>
+    <a href="#about">Sobre</a>
     <div class="drawer-line"></div>
-    <a href="#portfolio" onclick="toggleDrawer()">Portfólio</a>
+    <a href="#portfolio">Portfólio</a>
     <div class="drawer-line"></div>
-    <a href="#care" onclick="toggleDrawer()">Cuidados</a>
+    <a href="#care">Cuidados</a>
     <div class="drawer-line"></div>
-    <a href="#cta" onclick="toggleDrawer()">Agendar</a>
+    <a href="#cta">Agendar</a>
   </div>
 
   <!-- HERO -->
-  <section id="hero">
+  <header id="hero">
     <div class="hero-bg"></div>
     <div class="hero-img-wrap">
       <!-- Imagem real da profissional convertida e integrada no Hero -->
-      <img src="assets/img/profissional/kaylana_2.jpg" alt="Kaylana Martins Beauty" id="hero-img">
+      <img src="assets/img/profissional/kaylana_2.jpg" alt="Kaylana Martins, lash designer em Ipu — CE" id="hero-img" fetchpriority="high">
       <div class="hero-overlay"></div>
     </div>
     <div class="hero-content">
@@ -60,7 +60,7 @@
         Seu olhar transformado com<br>técnica exclusiva e cuidado
       </p>
       <!-- Ícone de agendamento alterado para calendário 🗓️ -->
-      <a href="https://wa.me/5588999187227?text=Olá!%20Gostaria%20de%20agendar%20um%20horário." class="btn-primary" target="_blank">
+      <a href="https://wa.me/5588999187227" data-whatsapp="general" class="btn-primary" target="_blank" rel="noopener noreferrer">
         <span class="btn-wa-icon">🗓️</span>
         Agendar agora
       </a>
@@ -69,7 +69,9 @@
       <span>DESLIZE</span>
       <div class="scroll-line"></div>
     </div>
-  </section>
+  </header>
+
+  <main>
 
   <!-- ABOUT (SOBRE) -->
   <section id="about">
@@ -84,7 +86,7 @@
 
     <div class="about-photo-wrap reveal">
       <!-- Imagem real principal da Kaylana integrada aqui -->
-      <img class="about-photo" src="assets/img/profissional/kaylana_principal.jpg" alt="Kaylana Martins Lash Designer">
+      <img class="about-photo" src="assets/img/profissional/kaylana_principal.jpg" alt="Kaylana Martins, lash designer em Ipu — CE" loading="lazy" decoding="async">
       <div class="about-photo-frame"></div>
     </div>
 
@@ -150,30 +152,32 @@
   </section>
 
   <!-- MODAL DE DETALHES DO PORTFÓLIO -->
-  <div class="modal-bg" id="modal" onclick="closeModal(event)">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeModal()">✕</button>
+  <div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-style">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close">✕</button>
       
       <!-- Wrapper da Galeria Slider -->
-      <div class="modal-gallery-wrapper">
-        <button class="gallery-nav prev" onclick="prevGalleryImage(event)" aria-label="Anterior">‹</button>
+        <div class="modal-gallery-wrapper">
+        <button class="gallery-nav prev" aria-label="Anterior">‹</button>
         <div class="modal-img-slider" id="modal-img-slider">
           <img src="" alt="" id="modal-img" class="modal-img">
         </div>
-        <button class="gallery-nav next" onclick="nextGalleryImage(event)" aria-label="Próximo">›</button>
+        <button class="gallery-nav next" aria-label="Próximo">›</button>
         <!-- Contador de fotos elegante (ex: 1 / 3) -->
         <div class="gallery-counter" id="gallery-counter">1 / 3</div>
         <!-- Dica visual de arrastar para o lado -->
         <div class="gallery-swipe-tip">Deslize para ver mais fotos ↔</div>
-      </div>
+        </div>
 
-      <div class="modal-content">
+        <div class="gallery-thumbnails" id="gallery-thumbnails" aria-label="Escolher foto da galeria"></div>
+
+        <div class="modal-content">
         <div class="modal-badge" id="modal-badge">ESTILO</div>
         <h3 class="modal-style" id="modal-style">Cílios Princesa</h3>
         <div class="modal-sep"></div>
         <p class="modal-desc" id="modal-desc"></p>
         <!-- Ícone alterado para agenda/calendário 🗓️ -->
-        <a href="#" class="btn-wa-modal" id="modal-wa" target="_blank">
+        <a href="#" class="btn-wa-modal" id="modal-wa" target="_blank" rel="noopener noreferrer">
           🗓️ &nbsp;Quero agendar esse modelo
         </a>
       </div>
@@ -192,9 +196,9 @@
     <div class="section-line reveal"></div>
 
     <div class="care-tabs reveal">
-      <button class="care-tab active" onclick="switchTab('pre')">Pré-Procedimento</button>
-      <button class="care-tab" onclick="switchTab('pos')">Pós-Procedimento</button>
-      <button class="care-tab care-tab-agenda" onclick="switchTab('agenda')">Agendamento</button>
+      <button class="care-tab active" data-tab="pre">Pré-Procedimento</button>
+      <button class="care-tab" data-tab="pos">Pós-Procedimento</button>
+      <button class="care-tab care-tab-agenda" data-tab="agenda">Agendamento</button>
     </div>
 
     <div class="care-panel active" id="tab-pre">
@@ -292,7 +296,7 @@
 
       <!-- Botão de ação de agendamento super elegante sem emojis e com grande destaque -->
       <div class="care-action reveal" style="text-align: center; margin-top: 2.5rem; margin-bottom: 2rem;">
-        <a href="https://wa.me/5588999187227?text=Olá!%20Gostaria%20de%20agendar%20um%20horário." class="btn-primary" target="_blank" style="display: inline-flex; justify-content: center; width: 100%; max-width: 340px;">
+        <a href="https://wa.me/5588999187227" data-whatsapp="general" class="btn-primary" target="_blank" rel="noopener noreferrer" style="display: inline-flex; justify-content: center; width: 100%; max-width: 340px;">
           Agendar pelo WhatsApp
         </a>
       </div>
@@ -365,7 +369,7 @@
     </div>
 
     <!-- Rota Dinâmica para o GPS do Google Maps -->
-    <a href="https://www.google.com/maps/dir/?api=1&destination=Avenida+Jos%C3%A9+Carvalho+Arag+o,+977,+Boa+Vista,+Ipu+-+CE" class="btn-outline reveal" target="_blank">
+    <a href="https://www.google.com/maps/dir/?api=1&destination=Avenida+Jos%C3%A9+Carvalho+Arag%C3%A3o,+977,+Boa+Vista,+Ipu+-+CE" class="btn-outline reveal" target="_blank" rel="noopener noreferrer">
       ↗ Como chegar
     </a>
   </section>
@@ -382,11 +386,12 @@
       Agende sua consulta e descubra o modelo<br>perfeito para o seu tipo de olho e estilo de vida.
     </p>
     <!-- Ícone de CTA alterado para agenda/calendário 🗓️ -->
-    <a href="https://wa.me/5588999187227?text=Olá!%20Gostaria%20de%20agendar%20minha%20sessão%20de%20extensão%20de%20cílios." class="btn-wa-big reveal" target="_blank">
+    <a href="https://wa.me/5588999187227" data-whatsapp="general" class="btn-wa-big reveal" target="_blank" rel="noopener noreferrer">
       <span class="wa-icon-big">🗓️</span>
       Agendar pelo WhatsApp
     </a>
   </section>
+  </main>
 
   <!-- FOOTER -->
   <footer>
@@ -395,9 +400,9 @@
   </footer>
 
   <!-- FLOATING WA (ÍCONE FLUTUANTE DO WHATSAPP COM NÚMERO ATUALIZADO) -->
-  <a href="https://wa.me/5588999187227" class="float-wa" target="_blank" aria-label="WhatsApp">💬</a>
+  <a href="https://wa.me/5588999187227" data-whatsapp="general" class="float-wa" target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp">💬</a>
 
-  <!-- Link para a lógica de scripts externos -->
-  <script src="assets/js/script.js"></script>
+  <!-- Ponto de entrada modular ES Modules -->
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

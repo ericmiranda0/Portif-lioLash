@@ -1,0 +1,87 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --gold:#b8926a;
+  --gold-light:#e8d5b0;
+  --gold-dark:#a07c4a;
+  --cream:#faf8f5;
+  --cream-dark:#f3ece4;
+  --warm-white:#fffdf9;
+  --text-dark:#1c1917;
+  --text-mid:#57534e;
+  --text-light:#9c8b76;
+  --rose:#d4a0a0;
+  --font-display:'Cinzel',serif;
+  --font-body:'Cormorant Garamond',serif;
+  --font-sans:'Josefin Sans',sans-serif;
+}
+
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+body{
+  background:var(--cream);
+  color:var(--text-dark);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Logo CSS */
+.logo-img {
+  max-height: 45px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+.logo-img:hover {
+  transform: scale(1.05);
+}
+
+/* ── SECTIONS COMMON ── */
+section{padding:5rem 1.5rem}
+@media(min-width:768px){section{padding:7rem 1.5rem}}
+.section-title,.cta-title{font-family:'Cormorant Garamond',serif;letter-spacing:-.025em;text-wrap:balance}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.section-eyebrow{
+  font-family:var(--font-sans);
+  font-size:.5rem;letter-spacing:.5em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:.8rem;
+}
+.section-title{
+  font-family:var(--font-display);
+  font-size:clamp(1.8rem,7vw,3rem);
+  font-weight:400;
+  color:var(--text-dark);
+  line-height:1.2;
+  margin-bottom:1rem;
+}
+.section-line{
+  width:40px;height:1px;background:var(--gold);
+  margin:1.2rem 0 2rem;
+}
+.section-line.center{margin-left:auto;margin-right:auto}
+.reveal{
+  opacity:0;transform:translateY(40px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.visible{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* ── ORNAMENT ── */
+.ornament{
+  display:flex;align-items:center;gap:1rem;
+  margin-bottom:1rem;
+}
+.ornament-line{flex:1;height:1px;background:rgba(201,169,110,.2)}
+.ornament-diamond{
+  width:6px;height:6px;
+  background:var(--gold);
+  transform:rotate(45deg);
+  flex-shrink:0;
+}
